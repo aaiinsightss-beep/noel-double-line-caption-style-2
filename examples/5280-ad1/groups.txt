@@ -1,0 +1,46 @@
+# line1 | line2   (words must match the corrected transcript in order; punctuation is stripped on screen)
+# state 1: line 1 alone, bold, fit to width.  state 2 (line-2 word spoken): line 1 turns thin, line 2 lands bold under it.
+# reference grouping: line 1 = 2-4 words starting the clause, line 2 = 2-3 word continuation (one short word only for a punch like "6 DAYS")
+Denver | homeowners,
+if you've got | a basement
+you never use,
+a bathroom you | hate walking into,
+or a part of | your house
+has been sitting | unfinished
+for way too long,
+we should talk.
+Because
+every month you | leave that space
+alone,
+it's just | sitting there
+doing nothing | for you.
+But we get it.
+Nobody wants | to deal with
+unreliable | contractors,
+surprise costs,
+or projects that | drag on forever.
+That's where | we come in.
+We handle | the project
+from start | to finish,
+give you clear | pricing up front,
+coordinate | the crews,
+and keep | things moving
+once we're | on site.
+So you're not | staring at
+a half-finished | room for weeks.
+Whether it's | finishing
+a basement,
+remodeling | a bathroom,
+or bringing a | damaged space
+back to life,
+the goal | is simple.
+Turn the part | of your home
+you're | frustrated with
+into a space | you actually
+enjoy using.
+So if you're | thinking about
+upgrading a space | in your home,
+follow us here | on Instagram
+for project | transformations,
+homeowner tips, | and ideas for what
+your space | could become.
