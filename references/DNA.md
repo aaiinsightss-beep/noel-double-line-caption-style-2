@@ -1,5 +1,9 @@
 # Caption DNA: the measurements and how they were taken
 
+> **Superseded where it differs by the Post 7 rules (SKILL.md, LESSONS.md):** no opening zoom, no whips, no b-roll push;
+> A-roll zooms in and out (back to 1.0 before each cut); b-roll captions same size/place as A-roll, 150 px ceiling.
+
+
 References: `Ad 2 v3.mp4` (62.3 s, contractor speaking to camera + b-roll) and `Client Testimonials v1.mp4` (78.4 s, couple
 on a porch). Both 1080x1920 23.976. Same caption style. All numbers at 1080x1920.
 

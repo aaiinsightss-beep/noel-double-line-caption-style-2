@@ -1,39 +1,268 @@
 {
-  "_what": "5280 AD 1 - Direct Response Ad (Premiere '5280 AD 1 - Broll v4'), 2026-12-12. Delivered as v4 (captions + follow card + music + zooms + leaks + whip).",
-  "video": "ad1_v4_base.mp4",
-  "fps": "24000/1001",
-  "duration": 52.218833,
-  "frames": 1252,
-  "words": "cut/words.json",
-  "y_aroll": 1151,
-  "scale_broll": 1.2,
-  "bright_luma": 125,
-  "_broll": "ENABLED clips only: V3 9.968 and 11.220 were disabled in Premiere (premiere_info.jsx prints disabled=true); V3 39.122 disabled but its copy on V5 is on",
-  "broll_clips": [[1.251, 3.295], [3.295, 5.255], [5.255, 6.381], [6.381, 8.217], [15.891, 17.392], [17.392, 18.644], [18.644, 20.687],
-    [21.813, 23.232], [23.232, 24.566], [24.566, 26.818], [26.818, 28.111], [28.111, 30.072], [32.658, 34.409], [34.409, 35.786],
-    [35.786, 38.121], [38.121, 39.122], [39.122, 41.541], [41.541, 43.293]],
-  "aroll_cuts": [8.884, 13.472, 20.687, 21.813, 32.658, 39.122, 43.293, 49.258],
-  "fixes": [{"from": ["cruise"], "to": ["crews,"]}],
-  "opening": {"scale": 2.2, "dur": 0.95, "blur": 18, "blur_dur": 0.45, "origin": [540, 700]},
-  "cam_origin": [540, 720],
-  "zooms": [
-    {"t": 11.15, "from": 1, "to": 1.22, "dur": 0.9, "ease": "power2.inOut", "why": "it's just sitting there doing nothing"},
-    {"t": 13.472, "from": 1.22, "to": 1, "dur": 0.55, "ease": "expo.out", "why": "jump cut: But we get it"},
-    {"t": 14.35, "from": 1, "to": 1.28, "dur": 0.9, "ease": "power2.inOut", "why": "Nobody wants to deal with, held into the b-roll"},
-    {"t": 15.891, "set": 1},
-    {"t": 20.687, "from": 1.28, "to": 1, "dur": 0.55, "ease": "expo.out", "why": "That's where we come in (starts punched in)"},
-    {"t": 30.95, "from": 1, "to": 1.25, "dur": 0.9, "ease": "power2.inOut", "why": "half-finished room for weeks"},
-    {"t": 32.658, "set": 1},
-    {"t": 45.85, "from": 1, "to": 1.25, "dur": 0.9, "ease": "power2.inOut", "why": "follow us here on Instagram"},
-    {"t": 49.9, "from": 1, "to": 1.05, "dur": 2.3, "ease": "none", "why": "slow push to the end"},
-    {"t": 49.258, "set": 1, "why": "CTA jump cut = plain punch-out (no whip: same location)"}
+ "_what": "5280 AD 1 - Direct Response Ad (Premiere '5280 AD 1 - Broll v4'), 2026-12-12. Delivered as v4 (captions + follow card + music + zooms + leaks + whip).",
+ "video": "ad1_v4_base.mp4",
+ "fps": "24000/1001",
+ "duration": 52.218833,
+ "frames": 1252,
+ "words": "cut/words.json",
+ "y_aroll": 1151,
+ "scale_broll": 1.2,
+ "bright_luma": 125,
+ "_broll": "ENABLED clips only: V3 9.968 and 11.220 were disabled in Premiere (premiere_info.jsx prints disabled=true); V3 39.122 disabled but its copy on V5 is on",
+ "broll_clips": [
+  [
+   1.251,
+   3.295
   ],
-  "push_rate": 0.03,
-  "push": [[15.891, 17.392, 1], [17.392, 18.644, 1], [18.644, 20.687, 1], [21.813, 23.232, 1], [23.232, 24.566, -1],
-    [26.818, 28.111, 1], [35.786, 38.121, -1], [39.122, 41.541, 1]],
-  "whips": [8.884],
-  "leaks": [20.687, 32.658, 43.293],
-  "leak": {"src": "leak_a.mp4", "peak": 6, "len": 12},
-  "card": {"at": 45.75, "dur": 3.5},
-  "music": {"track": "music_cand/folk_inspiring_618654.mp3", "title": "Pixabay 618654 (folk / inspiring, A minor, 79 BPM)", "bed_db": -18.5, "duck_db": -4}
+  [
+   3.295,
+   5.255
+  ],
+  [
+   5.255,
+   6.381
+  ],
+  [
+   6.381,
+   8.217
+  ],
+  [
+   15.891,
+   17.392
+  ],
+  [
+   17.392,
+   18.644
+  ],
+  [
+   18.644,
+   20.687
+  ],
+  [
+   21.813,
+   23.232
+  ],
+  [
+   23.232,
+   24.566
+  ],
+  [
+   24.566,
+   26.818
+  ],
+  [
+   26.818,
+   28.111
+  ],
+  [
+   28.111,
+   30.072
+  ],
+  [
+   32.658,
+   34.409
+  ],
+  [
+   34.409,
+   35.786
+  ],
+  [
+   35.786,
+   38.121
+  ],
+  [
+   38.121,
+   39.122
+  ],
+  [
+   39.122,
+   41.541
+  ],
+  [
+   41.541,
+   43.293
+  ]
+ ],
+ "aroll_cuts": [
+  8.884,
+  13.472,
+  20.687,
+  21.813,
+  32.658,
+  39.122,
+  43.293,
+  49.258
+ ],
+ "fixes": [
+  {
+   "from": [
+    "cruise"
+   ],
+   "to": [
+    "crews,"
+   ]
+  }
+ ],
+ "opening": {
+  "scale": 2.2,
+  "dur": 0.95,
+  "blur": 18,
+  "blur_dur": 0.45,
+  "origin": [
+   540,
+   700
+  ]
+ },
+ "cam_origin": [
+  540,
+  720
+ ],
+ "zooms": [
+  {
+   "t": 11.15,
+   "from": 1,
+   "to": 1.22,
+   "dur": 0.9,
+   "ease": "power2.inOut",
+   "why": "it's just sitting there doing nothing"
+  },
+  {
+   "t": 13.472,
+   "from": 1.22,
+   "to": 1,
+   "dur": 0.55,
+   "ease": "expo.out",
+   "why": "jump cut: But we get it"
+  },
+  {
+   "t": 14.35,
+   "from": 1,
+   "to": 1.28,
+   "dur": 0.9,
+   "ease": "power2.inOut",
+   "why": "Nobody wants to deal with, held into the b-roll"
+  },
+  {
+   "t": 15.891,
+   "set": 1
+  },
+  {
+   "t": 20.687,
+   "from": 1.28,
+   "to": 1,
+   "dur": 0.55,
+   "ease": "expo.out",
+   "why": "That's where we come in (starts punched in)"
+  },
+  {
+   "t": 30.95,
+   "from": 1,
+   "to": 1.25,
+   "dur": 0.9,
+   "ease": "power2.inOut",
+   "why": "half-finished room for weeks"
+  },
+  {
+   "t": 32.658,
+   "set": 1
+  },
+  {
+   "t": 45.85,
+   "from": 1,
+   "to": 1.25,
+   "dur": 0.9,
+   "ease": "power2.inOut",
+   "why": "follow us here on Instagram"
+  },
+  {
+   "t": 49.9,
+   "from": 1,
+   "to": 1.05,
+   "dur": 2.3,
+   "ease": "none",
+   "why": "slow push to the end"
+  },
+  {
+   "t": 49.258,
+   "set": 1,
+   "why": "CTA jump cut = plain punch-out (no whip: same location)"
+  }
+ ],
+ "push_rate": 0.03,
+ "push": [
+  [
+   15.891,
+   17.392,
+   1
+  ],
+  [
+   17.392,
+   18.644,
+   1
+  ],
+  [
+   18.644,
+   20.687,
+   1
+  ],
+  [
+   21.813,
+   23.232,
+   1
+  ],
+  [
+   23.232,
+   24.566,
+   -1
+  ],
+  [
+   26.818,
+   28.111,
+   1
+  ],
+  [
+   35.786,
+   38.121,
+   -1
+  ],
+  [
+   39.122,
+   41.541,
+   1
+  ]
+ ],
+ "whips": [
+  8.884
+ ],
+ "leaks": [
+  20.687,
+  32.658,
+  43.293
+ ],
+ "leak": {
+  "src": "leak_a.mp4",
+  "peak": 6,
+  "len": 12
+ },
+ "card": {
+  "at": 45.75,
+  "dur": 3.5
+ },
+ "music": {
+  "track": "music_cand/folk_inspiring_618654.mp3",
+  "title": "Pixabay 618654 (folk / inspiring, A minor, 79 BPM)",
+  "bed_db": -18.5,
+  "duck_db": -4
+ },
+ "_legacy": "Ad 1 (approved 2026-12-12) predates the Post 7 rules: these keys keep its old look. New jobs copy examples/5280-post7.",
+ "allow_whisper_times": true,
+ "broll_layout": "centre",
+ "max_state1": 210,
+ "lead": 2,
+ "lead2": 2,
+ "snap_after": 4,
+ "end_at_cut": false,
+ "shade": false,
+ "allow_broll_zoom": true,
+ "allow_block_over_cut": true
 }

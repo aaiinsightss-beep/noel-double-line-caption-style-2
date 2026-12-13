@@ -24,3 +24,7 @@ peak on the cut and clear by +3, no tint left, no black.
 ## 4. Side by side with the reference
 Same moments, reference vs ours, 4 columns (single bold / two-line A-roll / b-roll / big word). If anything reads
 differently (sizes, weights, gap, shadow), measure again (DNA.md) before sending.
+
+## Zoom scan (Post 7)
+`python scripts/zoomscan.py <project> <render>`: per-frame scale vs the export. Must print no 1-frame flashes and no zoomed
+b-roll frame; scale steps happen only on cuts. Leak frames are skipped (unmeasurable).

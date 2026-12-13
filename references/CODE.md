@@ -84,3 +84,20 @@ Camera moves are `tl.fromTo("#cam", {scale}, {scale, duration, ease, immediateRe
 
 ## 11. QC=1
 Same captions, no opening/zooms/pushes/whips/leaks/card, so `qc.py` can diff the render against the export pixel-for-pixel.
+
+## 12. Post 7 rules (2026-12-13) - defaults now
+| key | default | what |
+|---|---|---|
+| `words` | `cut/words_fa.json` | forced-aligned words (align.py); anything else exits unless `allow_whisper_times` |
+| `lead` / `lead2` | 1 / 2 | frames the line-1 / line-2 fade starts before the word (line 2 also lags 1 f) |
+| `snap_after` | 2 | a caption start up to 2 f after a cut moves onto the cut (7 f before still snaps later) |
+| `max_state1` | 150 | size ceiling of a phrase alone |
+| `broll_layout` | `aroll` | b-roll captions same size + y as A-roll (`centre` = Ad 1: centred on 960, x`scale_broll`) |
+| `end_at_cut` | true | a caption never holds past the first cut after its last word |
+| (always) | | gap before the next caption = 0 if it starts on a cut, else 1 blank frame |
+| `allow_block_over_cut` | false | build exits listing any group with words on both sides of a cut |
+| `zooms` | `auto` | `auto_zooms()`: per A-roll run zoom in on a caption (power2.inOut 0.8 s → 1.15, short runs 0.6 s → 1.12), hold, out to 1.0 ending 2 f before the cut; runs ≥ 6 s two cycles; last shot push 1.08. Written to `zooms.json` |
+| `allow_broll_zoom` | false | otherwise: `push` forbidden, no zoom overlapping b-roll, each A-roll run back at 1.0 by its cut (asserted) |
+| `leak.peak` | 8 | leak frame placed on the cut (8 = fully covering; 6 was a dip and the cut showed) |
+| `shade` | Post 7 stops | `[[y, alpha], ...]` eased linear-gradient div over #cam, under #captions; `false` = off |
+Camera times go through `ft(t) = (round(t*FPS) - 0.02) / FPS`.

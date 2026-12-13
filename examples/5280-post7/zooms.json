@@ -1,0 +1,115 @@
+[
+ {
+  "t": 0.85,
+  "from": 1.0,
+  "to": 1.15,
+  "dur": 0.8,
+  "ease": "power2.inOut",
+  "why": "really depends on the client"
+ },
+ {
+  "t": 2.45,
+  "from": 1.15,
+  "to": 1.0,
+  "dur": 0.85,
+  "ease": "power2.inOut"
+ },
+ {
+  "t": 9.35,
+  "from": 1.0,
+  "to": 1.12,
+  "dur": 0.6,
+  "ease": "power2.inOut",
+  "why": "wet bar, must have"
+ },
+ {
+  "t": 10.6,
+  "from": 1.12,
+  "to": 1.0,
+  "dur": 0.52,
+  "ease": "power2.inOut"
+ },
+ {
+  "t": 19.55,
+  "from": 1.0,
+  "to": 1.16,
+  "dur": 0.8,
+  "ease": "power2.inOut",
+  "why": "must have / replace a light bulb"
+ },
+ {
+  "t": 21.1,
+  "from": 1.16,
+  "to": 1.0,
+  "dur": 0.86,
+  "ease": "power2.inOut"
+ },
+ {
+  "t": 29.85,
+  "from": 1.0,
+  "to": 1.15,
+  "dur": 0.8,
+  "ease": "power2.inOut",
+  "why": "type of creative lighting"
+ },
+ {
+  "t": 31.75,
+  "from": 1.15,
+  "to": 1.0,
+  "dur": 0.72,
+  "ease": "power2.inOut"
+ },
+ {
+  "t": 40.55,
+  "from": 1.0,
+  "to": 1.16,
+  "dur": 0.8,
+  "ease": "power2.inOut",
+  "why": "definitely depends on you"
+ },
+ {
+  "t": 42.85,
+  "from": 1.16,
+  "to": 1.0,
+  "dur": 0.85,
+  "ease": "power2.inOut"
+ },
+ {
+  "t": 45.4,
+  "from": 1.0,
+  "to": 1.18,
+  "dur": 0.75,
+  "ease": "power2.inOut",
+  "why": "not worth it"
+ },
+ {
+  "t": 46.45,
+  "from": 1.18,
+  "to": 1.0,
+  "dur": 0.7,
+  "ease": "power2.inOut"
+ },
+ {
+  "t": 54.85,
+  "from": 1.0,
+  "to": 1.15,
+  "dur": 0.8,
+  "ease": "power2.inOut",
+  "why": "depends on the budget"
+ },
+ {
+  "t": 56.1,
+  "from": 1.15,
+  "to": 1.0,
+  "dur": 0.82,
+  "ease": "power2.inOut"
+ },
+ {
+  "t": 60.55,
+  "from": 1.0,
+  "to": 1.08,
+  "dur": 0.7,
+  "ease": "sine.out",
+  "why": "no brainer (last shot, no cut after)"
+ }
+]

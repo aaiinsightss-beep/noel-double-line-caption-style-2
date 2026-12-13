@@ -50,3 +50,36 @@ Built from the measured DNA (DNA.md). QC found and fixed before sending:
   timing), then send the final. Explain what was found in the reference when changing something.
 - Always look at a still sheet before a full render; snapshot transition frames before rendering.
 - The editor renames the delivered file (`5280_AD1_Final.mp4`): never assume the last version's filename still exists.
+
+# 5280 Post 7 (2026-12-13): 5 rounds, v5 approved ("that's the final one") - now the skill defaults
+
+## v1 -> v2: editor review (20 notes)
+- **Timing (MUST FIX):** whisper word onsets ran 0.2-0.6 s EARLY, worst after pauses ("bad" 22.96 vs real 23.40). Every
+  editor timestamp matched a forced alignment instead: `python scripts/align.py base.mp4 cut/words.json cut/words_fa.json`
+  (torchaudio wav2vec2 960h, cached; moves a word past an inner silence >= 0.3 s) and set `"words": "cut/words_fa.json"`.
+  Also `"lead": 1, "lead2": 2, "snap_after": 2` so nothing shows before its word.
+- **B-roll captions:** editor rejected the centred 1.2x b-roll layout ("huge, humongous"): `"broll_layout": "aroll",
+  "scale_broll": 1.0` = same size and place all video. `"max_state1": 150` (no phrase bigger than BECAUSE).
+- **Blocks:** every cut starts a new caption block (never the next shot's first words as line 2); `"end_at_cut": true`.
+- **No blank frame before a cut:** a caption ends ON the cut when the next one starts there (blank frame looked abrupt).
+- **Leak:** the cut must sit on a fully covering frame: golden leak `"peak": 8` (frame 6 is a brightness dip).
+- **Zooms:** v1 had none, editor asked for "a bit of zoom in and zoom outs": slow sine.inOut 1.0<->1.06 drifts over each
+  A-roll run (shots joined by jump cuts), alternating, b-roll left as cut; never fast punches landing on cuts (Post 8 lesson).
+- **Music:** never reuse another video's track; the editor picks per video (Post 7: vaitsez vlog beat 642533, bed -26 dB = 21 dB under).
+- **v2 -> v3 (editor: "normal framing one frame, zoomed the next"):** camera tweens started exactly on the cut time, the
+  seek missed them on the cut frame -> 1 frame at the old scale. build.py now frame-snaps every camera time 0.02 f early
+  (`ft()`), and zooms are designed so every cut sits at scale 1.0 (each A-roll run eases in then back out; b-roll pushes
+  start at 1.0). Check with `zoomscan.py` (Post 7 project): no 1-frame flashes, scale steps only on cuts.
+- **v3 -> v4:** 3-5 % drifts were invisible to the editor ("why didn't you add zooms"). He wants zooms you can see, but
+  **only on A-roll lines, never a zoom or push on b-roll** (he stopped a b-roll push build mid-render). v4: emphasis zooms
+  1.12-1.18, power2.inOut 0.6-0.8 s in on a key line, held, 0.5-0.85 s out to 1.0 finishing before the next cut; `push: []`.
+- **v5 bottom shade (editor asked, showed his Premiere recipe: Black Video on top track, Position y 1375, rectangle mask
+  feather 1000):** rebuilt as project.json `"shade": [[y, alpha], ...]` -> a static eased linear-gradient div over the camera,
+  under the captions, never zoomed. Post 7 values: 0 at y740 -> .28 at 1180 -> .41 at 1320 -> .65 at 1920.
+
+## Process lessons (Post 7)
+- The editor repeats a note when the same mistake comes back: read LESSONS before building, and prove each rule on the
+  render (qc.py, zoomscan.py, leak strips) instead of trusting the plan.
+- He gives reviews as REVIEW.md files (E:\\Frame io for vibemotion\\reviews\\...): frame numbers are 0-based; "he says X here"
+  = the word's real onset - use them to check the alignment.
+- The very final goes into the client's `Final\\Final` folder.

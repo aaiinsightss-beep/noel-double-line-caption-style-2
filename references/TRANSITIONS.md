@@ -1,5 +1,9 @@
 # Transitions (from `ref_study.py cuts` on Ad 2: 23 cut events)
 
+> **Superseded where it differs by the Post 7 rules (SKILL.md, LESSONS.md):** no opening zoom, no whips, no b-roll push;
+> A-roll zooms in and out (back to 1.0 before each cut); b-roll captions same size/place as A-roll, 150 px ceiling.
+
+
 | Ref time | Cut | What happens | Length |
 |---|---|---|---|
 | most cuts (5.09, 8.05, 10.05, 33.16, 34.99, 36.49, 37.87, 40.5, 41.96, 43.38, 45.42 ...) | b-roll ↔ b-roll, A ↔ b | **hard cut**; the new caption starts on the cut frame with its 35 % fade | 0 |

@@ -1,5 +1,9 @@
 # Camera moves, follow card and music
 
+> **Superseded where it differs by the Post 7 rules (SKILL.md, LESSONS.md):** no opening zoom, no whips, no b-roll push;
+> A-roll zooms in and out (back to 1.0 before each cut); b-roll captions same size/place as A-roll, 150 px ceiling.
+
+
 ## Camera (from `zoom_an.py` on both references)
 - **Testimonial opening:** scale ~3.3x → 1.0 in ~0.9 s, ratio per 2 frames 0.58, 0.76, 0.87, 0.92 ... = expo.out; first
   frames heavily blurred; captions scale with it. Ours: `#intro` 2.2x → 1 in 0.95 s expo.out, blur 18 px → 0 in 0.45 s,

@@ -1,35 +1,32 @@
-# One-shot checklist (so v1 is the final)
+# One-shot checklist (so v1 = the approved Post 7 v5)
 
-Paths below: `<S>` = skill `scripts/`, run from the project folder (e.g. `D:\Noel 5280 New\_captions_ad2\`).
+`<S>` = skill `scripts/`, run from the project folder (e.g. `D:\Noel 5280 New\_captions_post9\`).
 
-## Before building
-- [ ] Both references opened; same style as `DNA.md`? If new: run the DNA.md measurements first.
-- [ ] `python <S>/pr.py <S>/premiere_info.jsx 30 > clips.txt`: right sequence active (the final b-roll version the editor
-      names), every **[OFF]** clip excluded from `broll_clips`, V1 edges into `aroll_cuts`.
-- [ ] Export (`premiere_export.jsx`, OUT set, timeout 600) → `blackdetect` 0, duration = sequence end, frames noted.
-- [ ] `python <S>/transcribe.py base.mp4 cut`; read every word. Brand words / numbers ("5280") re-checked:
-  ```python
-  from faster_whisper import WhisperModel   # decode with ffmpeg -> numpy like transcribe.py
-  m = WhisperModel('small.en', device='cpu', compute_type='int8')
-  segs, _ = m.transcribe(audio, word_timestamps=True, initial_prompt='5280 Basements & Renovations, Denver basement remodel')
-  ```
-- [ ] `y_aroll`: look at an A-roll frame - line-1 cap middle on the chest, below the shirt logo, face clear (1151 for 5280).
+## Inputs
+- [ ] The right sequence: `premiere_info.jsx` dumps the ACTIVE sequence - check its name; for another one, find it by name
+      (`app.project.sequences[k].name.indexOf(...)`). Every **[OFF]** clip is excluded from `broll_clips`.
+- [ ] `base.mp4` = the export; duration = sequence end, `frames` noted (ffprobe nb_frames).
+- [ ] `python <S>/transcribe.py base.mp4 cut`; read every word; misheard words → `fixes` (brand words: second pass with an
+      `initial_prompt`, e.g. '5280 Basements & Renovations').
+- [ ] **`python <S>/align.py base.mp4 cut/words.json cut/words_fa.json`** - never skip (whisper is 0.2-0.6 s early).
+      Spot-check 3 words after pauses against the audio if anything looks odd.
+- [ ] `project.json` copied from `examples/5280-post7/project.json`; edit duration, frames, broll_clips, aroll_cuts, fixes,
+      leaks, music. Music = **this video's own track** (the editor's pick; never the previous video's).
 
 ## groups.txt
-- [ ] line 1 2-4 words (≤ ~16 chars), line 2 2-3 words; single-line groups for short clauses / one strong word.
-- [ ] Cuts fall on caption starts where the speech allows.
-- [ ] Words exactly as spoken (no added words; `-word` to drop a filler); no need to type punctuation (stripped anyway).
-- [ ] `python <S>/build.py .` runs (asserts every word); then read `pieces.json` sizes: every `s1b/s1t/s2` ≥ ~80.
+- [ ] `python <S>/shots.py .` → words per shot. **Each shot starts a new block.** Group inside shots only.
+- [ ] line 1 2-4 words (≤ ~16 chars), line 2 2-3 words; single-line blocks for short clauses / one strong word.
+- [ ] `python <S>/build.py .` runs (it stops on a block over a cut, a missing word, or non-aligned words); then
+      `pieces.json`: every `s1b/s1t/s2` ≥ ~80.
 
-## Extras (project.json)
-- [ ] `opening` on (hook shot), 3-5 `zooms` on key A-roll lines (+ `set 1` on the next cut), `push` on still b-roll only.
-- [ ] `leaks` on 2-3 section changes; `whips` only where the A-roll location changes.
-- [ ] `card` if the CTA says "follow us": settled by "follow", tap on "Instagram", out before the next cut.
-- [ ] Music: pick by DNA (slow, minor, no drums), `music_bed.py`, then rebuild.
+## Motion
+- [ ] `"zooms": "auto"`; read `zooms.json` - each zoom starts on a caption, every A-roll stretch ends at 1.0 before its cut.
+      Move one onto a punchier line by hand if needed (build.py validates hand lists too).
+- [ ] No `push`, no `opening`, no `whips` (unless the editor asks).
+- [ ] `leaks` on 2-4 topic changes, on the cut that starts the new topic. `shade` default on.
 
 ## QC before the editor sees it
-- [ ] `QC=1` build → render → `qc.py` → no unexplained problems; LOOK at the still sheet (typos, sizes, face, bright b-roll).
-- [ ] Snapshot frames around each whip/leak/card before the full render.
-- [ ] Full render → `final_qc.py`: frames = export, black 0, side bands none, audio offset 0, music ~21 dB under voice.
-- [ ] A 4-column side-by-side (reference vs ours at matching states) looks like the same style.
-- [ ] Send the path, what changed, and what was not verified.
+- [ ] `QC=1` build → render → `qc.py`: no early/late words; LOOK at the sheet (typos, sizes, face clear, bright b-roll).
+- [ ] Full render → `final_qc.py` (frames = export, black 0, audio offset 0, music ~21 dB under) → `zoomscan.py`
+      (no flashes, no zoomed b-roll). Look at the leak strips: cut frame fully covered.
+- [ ] Deliver: the client's Final folder (very final → `Final\Final`), what changed, what was not verified.

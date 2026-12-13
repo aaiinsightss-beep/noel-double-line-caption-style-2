@@ -30,7 +30,7 @@ for f in ('Montserrat-Light.ttf', 'Montserrat-ExtraBold.ttf'):
 # enabled b-roll shots (Premiere V3/V5; check clip.disabled - premiere_info.jsx prints it) and A-roll clip edges on V1
 BSHOTS = [tuple(c) for c in C['broll_clips']]
 CUTS = sorted({round(t, 3) for iv in BSHOTS for t in iv} | set(C.get('aroll_cuts', [])))
-LEAD = 2            # frames: fade starts 2 f early so the line is fully on at its word (reference: median 0.00 s)
+LEAD = C.get('lead', 1)   # frames: line 1 fades 35 % at word-1, 70 % on the word, 100 % at +1 (Post 7: nothing may show before its word)
 HOLD = 0.45         # s a caption stays after its last word when the speaker pauses
 
 # --- style (measured on the references at 1080x1920) ---
@@ -39,11 +39,12 @@ TR_B, TR_L = -0.03, -0.05        # tracking (em) ExtraBold / Light
 THIN = 100                       # Light line size (cap 70 px)
 FIT = 755                        # line width target (THE CHEAPEST, BECAUSE, DIFFERENT ... all 755 px)
 MINB, MAXW = 82, 980             # bold size floor, absolute max width
-MAXB1, MAXB2 = 210, 150          # size ceiling: phrase alone (BECAUSE ~210) / line 2 (6 DAYS, PROMISE ~150)
+MAXB1, MAXB2 = C.get('max_state1', 150), 150          # size ceiling: phrase alone (no bigger than the reference's BECAUSE; 210 looked 'humongous') / line 2
 GAP = 28                         # line-1 baseline -> line-2 cap top (px at A-roll scale)
 Y1_A = C.get('y_aroll', 1151)    # line-1 cap middle on A-roll
 SCALE_B = C.get('scale_broll', 1.2)
 BRIGHT = C.get('bright_luma', 125)
+AROLL_LAYOUT = C.get('broll_layout', 'aroll') == 'aroll'   # editor (Post 7): b-roll captions same size + place as A-roll ('centre' = old Ad 1 look)
 CAP_L, CAP_B = 0.70, 0.70        # cap height / size (Light, ExtraBold)
 
 def fi(t): return int(round(t * FPS))
@@ -66,7 +67,11 @@ def thin_size(text, k=1.0):
     return round(min(THIN * k, FIT * k / width(text, 'Light', 1)), 1)
 
 # --- transcript + fixes for what whisper misheard ({"from": [spoken tokens], "to": [caption words]}) ---
-W = json.load(open(os.path.join(P, C.get('words', 'cut/words.json')), encoding='utf-8'))
+WORDS = C.get('words', 'cut/words_fa.json')
+if not WORDS.endswith('_fa.json') and not C.get('allow_whisper_times'):
+    sys.exit('words must be forced-aligned (scripts/align.py -> cut/words_fa.json): whisper onsets run 0.2-0.6 s early '
+             '(Post 7 MUST FIX). Set "allow_whisper_times": true only for an old project.')
+W = json.load(open(os.path.join(P, WORDS), encoding='utf-8'))
 W = [(w['w'].strip(), w['s'], w['e']) for w in W]
 for fx in C.get('fixes', []):
     src, dst, i = [norm(x) for x in fx['from']], fx['to'], 0
@@ -106,20 +111,34 @@ def snap(f):
     """caption edges sit on cuts: an edge up to 7 f before / 4 f after a cut moves onto it"""
     for c in CUTS:
         cf = fi(c)
-        if cf - 7 <= f <= cf + 4: return cf
+        if cf - 7 <= f <= cf + C.get('snap_after', 2): return cf   # Post 7: 2 f, so a block on a cut never shows long before its word
     return f
 
 for n, g in enumerate(groups):
     raw = max(0, fi(g['l1'][0][1]) - LEAD)
     g['f0'] = snap(raw); g['late'] = g['f0'] > raw
-    g['f2'] = max(g['f0'] + 2, fi(g['l2'][0][1]) - LEAD) if g['l2'] else None
+    g['f2'] = max(g['f0'] + 2, fi(g['l2'][0][1]) - C.get('lead2', LEAD)) if g['l2'] else None
 for n, g in enumerate(groups):
     nxt = groups[n + 1]['f0'] if n + 1 < len(groups) else NF
     last = (g['l2'] or g['l1'])[-1][2]
-    end = min(nxt - 1, fi(last + HOLD))
-    c = [fi(x) for x in CUTS if end - 1 <= fi(x) <= end + 7 and fi(x) <= nxt - 1]
+    cutf = {fi(x) for x in CUTS}
+    gap = 0 if nxt in cutf else 1          # next caption starts on a cut: run up to it (editor: a 1-frame blank before a cut looks abrupt)
+    end = min(nxt - gap, fi(last + HOLD))
+    after = [cf for cf in sorted(cutf) if cf > fi(last)]
+    if after and C.get('end_at_cut', True): end = min(end, after[0])   # a new shot starts a new caption block: never hold past a cut
+    c = [fi(x) for x in CUTS if end - 1 <= fi(x) <= end + 7 and fi(x) <= nxt - gap]
     g['f1'] = c[0] if c else end
     if g['f2'] is not None and g['f2'] >= g['f1'] - 2: g['f2'] = None   # no room: never show line 2 for <2 f
+
+# every cut starts a new caption block (editor, Post 7): no group may hold words on both sides of a cut
+if not C.get('allow_block_over_cut'):
+    _cross = []
+    for g in groups:
+        ws = g['l1'] + g['l2']
+        for cf in sorted({fi(x) for x in CUTS}):
+            if g['f0'] + 2 < cf <= fi(ws[-1][1]) and any(fi(w[1]) < cf for w in ws):
+                _cross.append(f"{cf / FPS:.3f}s  {clean(' '.join(w for w, *_ in g['l1']))} | {clean(' '.join(w for w, *_ in g['l2']))}"); break
+    if _cross: sys.exit('groups.txt: these blocks run over a cut - split them so the words after the cut start a new block:\n  ' + '\n  '.join(_cross))
 
 # pieces: a group crossing an A-roll / b-roll cut is split so each piece has one layout (no re-fade at the split)
 pieces = []
@@ -141,19 +160,20 @@ for p in pieces:
     for fr_ in (0.2, 0.5, 0.8):
         _cap.set(cv2.CAP_PROP_POS_FRAMES, int(p['a'] + fr_ * (p['b'] - p['a'])))
         ok, im = _cap.read()
-        if ok: vals.append(cv2.cvtColor(im[820:1110, 150:930], cv2.COLOR_BGR2GRAY).mean())
+        y0 = 1080 if AROLL_LAYOUT else 820      # the band behind the text
+        if ok: vals.append(cv2.cvtColor(im[y0:y0 + 290, 150:930], cv2.COLOR_BGR2GRAY).mean())
     p['luma'] = round(float(max(vals)), 1); p['bright'] = bool(p['luma'] > BRIGHT)
 
 def esc(s): return s.replace('&', '&amp;').replace('<', '&lt;')
 
 rows, fades = [], []
 for n, p in enumerate(pieces):
-    kk = SCALE_B if p['mode'] == 'b' else 1.0
+    kk = SCALE_B if p['mode'] == 'b' and not AROLL_LAYOUT else 1.0
     s1b = bold_size(p['l1'], kk, MAXB1)
     s1t = thin_size(p['l1'], kk)
     s2 = bold_size(p['l2'], kk, MAXB2) if p['l2'] else 0
     gap = GAP * kk
-    if p['mode'] == 'a':
+    if p['mode'] == 'a' or AROLL_LAYOUT:
         y1 = Y1_A
     elif p['l2'] and p['f2'] is not None:          # centre the finished two-line block on y 960
         y1 = 960 - (CAP_L * s1t + gap + CAP_B * s2) / 2 + CAP_L * s1t / 2
@@ -225,29 +245,93 @@ open(os.path.join(HF, 'compositions', 'captions.html'), 'w', encoding='utf-8').w
 # opening: testimonial starts ~3x punched in and eases out in ~0.9 s (expo.out, heavy blur), captions ride along (#intro)
 # A-roll: Ad 2 eases in ~1.25x over 0.9 s on an emphasis, holds, punches/eases back out at the next cut ("zooms")
 # b-roll: slow linear push ~3 %/s (or pull-out) on shots with no camera move of their own ("push")
+def ft(t): return f'{max(0, fi(t) - 0.02) / FPS:.5f}'   # camera times on exact frames, 0.02 f early (a seek to the cut frame missed them: 1-frame zoom flash, Post 7 v2)
+# --- A-roll zooms (Post 7 v5, approved): visible smooth zoom in on a line, hold, zoom back out to 1.0 BEFORE the next cut.
+# NEVER on b-roll, never a scale change on a cut (a tween starting on the cut frame was missed by the seek -> 1-frame flash).
+def aroll_runs():
+    """A-roll stretches between b-roll shots (jump cuts inside a run are fine: the scale is continuous across them)"""
+    runs, t = [], 0.0
+    for a, b in sorted(BSHOTS) + [(DUR, DUR)]:
+        if a - t > 1e-3: runs.append((t, a))
+        t = max(t, b)
+    return runs
+
+def auto_zooms():
+    starts = sorted(g['f0'] / FPS for g in groups)
+    text = {round(g['f0'] / FPS, 3): clean(' '.join(w for w, *_ in g['l1'] + g['l2'])) for g in groups}
+    Z = []
+    for a, b in aroll_runs():
+        last = b >= DUR - 0.05
+        subs = [(a, b)]
+        if b - a >= 6:                                   # long stretch: two zoom cycles, split on a caption start near the middle
+            mid = min((x for x in starts if a + 2 < x < b - 2), key=lambda x: abs(x - (a + b) / 2), default=(a + b) / 2)
+            subs = [(a, mid), (mid, b)]
+        for k, (a2, b2) in enumerate(subs):
+            L = b2 - a2
+            if L < 1.6:
+                if last and k == len(subs) - 1 and L >= 0.5:   # last shot, no cut after: a gentle push to the end
+                    Z.append({'t': round(a2 + 0.05, 3), 'from': 1.0, 'to': 1.08, 'dur': round(L - 0.1, 3), 'ease': 'sine.out', 'why': 'end push'})
+                continue
+            amp, d = (1.15, 0.8) if L >= 2.5 else (1.12, 0.6)
+            tin = next((x for x in starts if a2 + 0.04 <= x <= b2 - 2 * d - 0.3), a2 + 0.1)
+            end = b2 - 2 / FPS if not (last and k == len(subs) - 1) else None
+            Z.append({'t': round(tin, 3), 'from': 1.0, 'to': amp, 'dur': d, 'ease': 'power2.inOut',
+                      'why': text.get(round(tin, 3), '')})
+            if end is None: continue                    # last line of the video: stay in
+            dout = min(0.85, max(0.5, end - tin - d - 0.3))
+            if tin + d > end - dout: d = dout = (end - tin) / 2; Z[-1]['dur'] = round(d, 3)
+            Z.append({'t': round(end - dout, 3), 'from': amp, 'to': 1.0, 'dur': round(dout, 3), 'ease': 'power2.inOut'})
+    return Z
+
+ZOOMS = C.get('zooms', 'auto')
+if ZOOMS == 'auto': ZOOMS = auto_zooms()
+ZOOMS = [z for z in ZOOMS if 'set' not in z] + [{'t': a, 'set': 1} for a, b in BSHOTS]   # every b-roll shot starts at 1.0
+ZOOMS.sort(key=lambda z: (z['t'], 'set' not in z))
+if not C.get('allow_broll_zoom'):
+    assert not C.get('push'), 'no push-ins on b-roll (editor, Post 7): remove "push" or set "allow_broll_zoom"'
+    for z in ZOOMS:
+        if 'set' in z: continue
+        a, b = z['t'], z['t'] + z['dur']
+        bad = [s for s in BSHOTS if a < s[1] - 1e-3 and b > s[0] + 1e-3]
+        assert not bad, f'zoom {z} runs over b-roll {bad[0]}: zooms are for A-roll lines only'
+    for a, b in aroll_runs():
+        if b >= DUR - 0.05: continue
+        inside = [z for z in ZOOMS if 'set' not in z and a - 1e-3 <= z['t'] < b]
+        if inside:
+            zl = max(inside, key=lambda z: z['t'])
+            assert abs(zl['to'] - 1) < 1e-6 and zl['t'] + zl['dur'] <= b + 1e-3, \
+                f'A-roll run {a:.3f}-{b:.3f} must be back at scale 1.0 by its cut (last zoom {zl})'
+json.dump([z for z in ZOOMS if 'set' not in z], open(os.path.join(P, 'zooms.json'), 'w'), indent=1)   # what was used (auto or hand)
+
 moves = []
 if not QC:
     op = C.get('opening')
     if op:
         moves += [f'tl.fromTo("#intro", {{ scale: {op.get("scale", 2.2)} }}, {{ scale: 1, duration: {op.get("dur", 0.95)}, ease: "expo.out" }}, 0);',
                   f'tl.fromTo("#intro", {{ filter: "blur({op.get("blur", 18)}px)" }}, {{ filter: "blur(0px)", duration: {op.get("blur_dur", 0.45)}, ease: "power2.out" }}, 0);']
-    for z in C.get('zooms', []):
-        if 'set' in z: moves.append(f'tl.set("#cam", {{ scale: {z["set"]} }}, {z["t"]});')
-        else: moves.append(f'tl.fromTo("#cam", {{ scale: {z["from"]} }}, {{ scale: {z["to"]}, duration: {z["dur"]}, ease: "{z.get("ease", "power2.inOut")}", immediateRender: false }}, {z["t"]});')
+    for z in ZOOMS:
+        if 'set' in z: moves.append(f'tl.set("#cam", {{ scale: {z["set"]} }}, {ft(z["t"])});')
+        else: moves.append(f'tl.fromTo("#cam", {{ scale: {z["from"]} }}, {{ scale: {z["to"]}, duration: {z["dur"]}, ease: "{z.get("ease", "power2.inOut")}", immediateRender: false }}, {ft(z["t"])});')
     rate = C.get('push_rate', 0.03)
     for a, b, d in C.get('push', []):
         zz = 1 + rate * (b - a)
         s0, s1 = (1, zz) if d > 0 else (zz, 1)
-        moves.append(f'tl.fromTo("#cam", {{ scale: {s0:.4f} }}, {{ scale: {s1:.4f}, duration: {b - a:.4f}, ease: "none", immediateRender: false }}, {a});')
-        moves.append(f'tl.set("#cam", {{ scale: 1 }}, {b});')
+        moves.append(f'tl.fromTo("#cam", {{ scale: {s0:.4f} }}, {{ scale: {s1:.4f}, duration: {b - a:.4f}, ease: "sine.inOut", immediateRender: false }}, {ft(a)});')
+        moves.append(f'tl.set("#cam", {{ scale: 1 }}, {ft(b)});')
 # whip-pan only where the LOCATION changes (reference 4.21 s outdoor -> kitchen, 26.15 s TV room -> kitchen): frames pre-built by
 # whip.py (hf/assets/whip_<i>.mp4, 9 frames from cut-4) and laid over the camera layer; captions stay sharp above it
 WHIPS = [] if QC else C.get('whips', [])
+# bottom shade (editor's Premiere recipe: Black Video lowered + rectangle mask feathered 1000): a smooth eased black fade
+# from the bottom so captions stay clear on A-roll and b-roll; outside #cam (never zoomed), under the captions
+SHADE_DEF = [[740, 0], [880, 0.04], [1030, 0.13], [1180, 0.28], [1320, 0.41], [1480, 0.51], [1680, 0.59], [1920, 0.65]]   # Post 7 v5 (approved)
+SHADE = None if QC or C.get('shade') is False else (C.get('shade') or SHADE_DEF)     # [[y_px, alpha], ...]
+shade_tag = ('\n        <div id="shade" style="background: linear-gradient(to bottom, ' +
+             ', '.join(f'rgba(0,0,0,{a}) {y / 19.2:.2f}%' for y, a in SHADE) + ')"></div>') if SHADE else ''
 whip_tags = ''.join(f'\n        <video class="clip whip" src="assets/whip_{i}.mp4" data-start="{(fi(T) - 4) / FPS:.5f}" data-duration="{9 / FPS:.5f}" data-track-index="{8 + i}" muted></video>'
                     for i, T in enumerate(WHIPS))
 # light leaks at section changes (reference 11.3 s b-roll -> face, 30.9 s face -> b-roll): made by make_leak.py, screen blend,
 # brightest frame on the cut
-LK = C.get('leak', {'src': 'leak_a.mp4', 'peak': 6, 'len': 12})
+LK = {'src': 'leak_a.mp4', 'peak': 8, 'len': 12, **C.get('leak', {})}   # peak 8: the golden leak's fully covering frame sits ON the cut (6 is a dip: the cut showed)
 LEAKS = [] if QC else C.get('leaks', [])
 leak_tags = ''.join(f'\n      <video id="leak{i}" class="clip leak" src="assets/{LK["src"]}" data-start="{(fi(T) - LK["peak"]) / FPS:.5f}" data-duration="{LK["len"] / FPS:.5f}" data-track-index="{4 + i}" muted></video>'
                     for i, T in enumerate(LEAKS))
@@ -276,6 +360,7 @@ INDEX = f'''<!doctype html>
       #intro {{ position: absolute; inset: 0; transform-origin: {OI[0]}px {OI[1]}px; }}
       #cam {{ position: absolute; inset: 0; overflow: hidden; transform-origin: {OC[0]}px {OC[1]}px; }}
       #base {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }}
+      #shade {{ position: absolute; inset: 0; z-index: 1; pointer-events: none; }}
       .whip {{ position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }}
       #captions {{ position: absolute; inset: 0; z-index: 2; }}
       #follow {{ position: absolute; inset: 0; z-index: 3; }}
@@ -287,7 +372,7 @@ INDEX = f'''<!doctype html>
       <div id="intro">
         <div id="cam">
           <video id="base" class="clip" src="assets/base.mp4" data-start="0" data-duration="{DUR}" data-track-index="0" data-has-audio="true"></video>
-        </div>{whip_tags}
+        </div>{whip_tags}{shade_tag}
         <div id="captions" data-composition-id="captions" class="clip" data-composition-src="compositions/captions.html" data-start="0" data-duration="{DUR}" data-track-index="1" data-track-kind="captions"></div>
       </div>{leak_tags}{card_tag}{music_tag}
     </div>

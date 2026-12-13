@@ -6,30 +6,33 @@ moves, light leaks, whip-pan, Instagram follow card, music bed and frame-exact Q
 
 ![anatomy](docs/img/anatomy.jpg)
 
-- **Captions:** Montserrat caps. A phrase lands alone in ExtraBold sized to 755 px wide; when the next phrase is spoken
-  the first line turns Light on the same centre and the new one lands bold under it. 3-frame fades (35/70/100 %), dark
-  drop shadow, no punctuation. B-roll captions centred and 1.2x.
-- **Transitions:** hard cuts on caption starts; golden light leaks on section changes; a full-frame whip-pan with
-  mirrored edges only when the location changes.
-- **Camera:** opening 2.2x blur zoom-out, eased emphasis zooms on key A-roll lines, slow push-ins on still b-roll.
-- **CTA:** the Instagram follow card (tap → Following) on "follow us".
-- **Music:** slow minor underscore, ducked ~21 dB under the voice.
+- **Captions:** Montserrat caps. A phrase lands alone in ExtraBold sized to 755 px wide (max 150 px); when the next phrase
+  is spoken the first line turns Light on the same centre and the new one lands bold under it. 3-frame fades (35/70/100 %),
+  dark drop shadow, no punctuation, **same size and place on A-roll and b-roll**.
+- **Timing:** words forced-aligned to the audio (`align.py`); each line is fully on within one frame of its word. Every cut
+  starts a new caption block; a caption runs up to the cut.
+- **Camera:** smooth, visible zoom in and out on A-roll lines only (auto-planned), back to normal before every cut; b-roll
+  plays exactly as cut.
+- **Transitions:** the editor's hard cuts; golden light leaks covering the cut on topic changes.
+- **Look:** soft black shade from the bottom so captions stay clear; music bed per video ~21 dB under the voice.
+- **QC:** captions vs export frame by frame, final render checks, per-frame zoom scan (no 1-frame flashes).
 
-Learned on 5280 Basements "AD 1 - Direct Response Ad" (2026-12-12) over four review rounds; every fix is written up in
-`references/LESSONS.md`. Start with `SKILL.md`.
+Learned on 5280 Basements "AD 1" (4 rounds) and "Post 7 - Worth It or Save Your Money" (5 rounds, v5 approved
+2026-12-13); every fix is in `references/LESSONS.md`. Start with `SKILL.md`.
 
 ## Install
 Copy this folder to `~/.claude/skills/noel-double-line-caption-style-2/`.
-Needs: Python 3.12 (opencv-python, numpy, pillow, scipy, faster-whisper), ffmpeg, Node 20+ (`npx hyperframes`), and for
+Needs: Python 3.12 (opencv-python, numpy, pillow, scipy, faster-whisper, torch + torchaudio for align.py), ffmpeg, Node 20+ (`npx hyperframes`), and for
 the Premiere steps the Premiere MCP Bridge panel.
 
 ## Quick start
 ```
-python scripts/build.py <project>          # project.json + cut/words.json + groups.txt -> <project>/hf/
-python scripts/make_leak.py <project>; python scripts/whip.py <project>; python scripts/music_bed.py <project>
+python scripts/transcribe.py base.mp4 cut && python scripts/align.py base.mp4 cut/words.json cut/words_fa.json
+python scripts/shots.py <project>           # words per shot -> write groups.txt (new block on every cut)
+python scripts/make_leak.py <project>; python scripts/music_bed.py <project>; python scripts/build.py <project>
 cd <project>/hf && npx hyperframes render -o ../out/<name>.mp4
-python scripts/final_qc.py <project> <project>/out/<name>.mp4
+python scripts/final_qc.py <project> <project>/out/<name>.mp4; python scripts/zoomscan.py <project> <project>/out/<name>.mp4
 ```
-`examples/5280-ad1/` is the delivered job (project.json, groups.txt, words, generated HTML).
+`examples/5280-post7/` is the approved job to copy (rebuilds v5 exactly); `examples/5280-ad1/` is the older Ad 1 look.
 
 Fonts: Montserrat (SIL Open Font License).

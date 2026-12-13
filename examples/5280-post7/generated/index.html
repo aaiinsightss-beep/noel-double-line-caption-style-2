@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      #intro { position: absolute; inset: 0; transform-origin: 540px 700px; }
+      #cam { position: absolute; inset: 0; overflow: hidden; transform-origin: 540px 720px; }
+      #base { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+      .whip { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+      #captions { position: absolute; inset: 0; z-index: 2; }
+      #follow { position: absolute; inset: 0; z-index: 3; }
+      .leak { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: screen; z-index: 4; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="61.269542" data-width="1080" data-height="1920" data-fps="24000/1001">
+      <div id="intro">
+        <div id="cam">
+          <video id="base" class="clip" src="assets/base.mp4" data-start="0" data-duration="61.269542" data-track-index="0" data-has-audio="true"></video>
+        </div>
+        <div id="shade" style="background: linear-gradient(to bottom, rgba(0,0,0,0) 38.54%, rgba(0,0,0,0.04) 45.83%, rgba(0,0,0,0.13) 53.65%, rgba(0,0,0,0.28) 61.46%, rgba(0,0,0,0.41) 68.75%, rgba(0,0,0,0.51) 77.08%, rgba(0,0,0,0.59) 87.50%, rgba(0,0,0,0.65) 100.00%)"></div>
+        <div id="captions" data-composition-id="captions" class="clip" data-composition-src="compositions/captions.html" data-start="0" data-duration="61.269542" data-track-index="1" data-track-kind="captions"></div>
+      </div>
+      <video id="leak0" class="clip leak" src="assets/leak_a.mp4" data-start="18.26825" data-duration="0.50050" data-track-index="4" muted></video>
+      <video id="leak1" class="clip leak" src="assets/leak_a.mp4" data-start="31.40637" data-duration="0.50050" data-track-index="5" muted></video>
+      <video id="leak2" class="clip leak" src="assets/leak_a.mp4" data-start="38.37167" data-duration="0.50050" data-track-index="6" muted></video>
+      <video id="leak3" class="clip leak" src="assets/leak_a.mp4" data-start="53.47008" data-duration="0.50050" data-track-index="7" muted></video>
+      <audio id="music" class="clip" src="assets/music_bed.wav" data-start="0" data-duration="61.269542" data-track-index="3"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.15, duration: 0.8, ease: "power2.inOut", immediateRender: false }, 0.83333);
+      tl.fromTo("#cam", { scale: 1.15 }, { scale: 1.0, duration: 0.85, ease: "power2.inOut", immediateRender: false }, 2.45996);
+      tl.set("#cam", { scale: 1 }, 3.37754);
+      tl.set("#cam", { scale: 1 }, 4.75392);
+      tl.set("#cam", { scale: 1 }, 6.96446);
+      tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.12, duration: 0.6, ease: "power2.inOut", immediateRender: false }, 9.34183);
+      tl.fromTo("#cam", { scale: 1.12 }, { scale: 1.0, duration: 0.52, ease: "power2.inOut", immediateRender: false }, 10.59308);
+      tl.set("#cam", { scale: 1 }, 11.17700);
+      tl.set("#cam", { scale: 1 }, 13.09558);
+      tl.set("#cam", { scale: 1 }, 15.63979);
+      tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.16, duration: 0.8, ease: "power2.inOut", immediateRender: false }, 19.56037);
+      tl.fromTo("#cam", { scale: 1.16 }, { scale: 1.0, duration: 0.86, ease: "power2.inOut", immediateRender: false }, 21.10358);
+      tl.set("#cam", { scale: 1 }, 22.02117);
+      tl.set("#cam", { scale: 1 }, 24.44025);
+      tl.set("#cam", { scale: 1 }, 26.52567);
+      tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.15, duration: 0.8, ease: "power2.inOut", immediateRender: false }, 29.86233);
+      tl.fromTo("#cam", { scale: 1.15 }, { scale: 1.0, duration: 0.72, ease: "power2.inOut", immediateRender: false }, 31.73921);
+      tl.set("#cam", { scale: 1 }, 32.53167);
+      tl.set("#cam", { scale: 1 }, 34.74221);
+      tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.16, duration: 0.8, ease: "power2.inOut", immediateRender: false }, 40.53967);
+      tl.fromTo("#cam", { scale: 1.16 }, { scale: 1.0, duration: 0.85, ease: "power2.inOut", immediateRender: false }, 42.83362);
+      tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.18, duration: 0.75, ease: "power2.inOut", immediateRender: false }, 45.41954);
+      tl.fromTo("#cam", { scale: 1.18 }, { scale: 1.0, duration: 0.7, ease: "power2.inOut", immediateRender: false }, 46.46225);
+      tl.set("#cam", { scale: 1 }, 47.21300);
+      tl.set("#cam", { scale: 1 }, 49.04817);
+      tl.set("#cam", { scale: 1 }, 50.84162);
+      tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.15, duration: 0.8, ease: "power2.inOut", immediateRender: false }, 54.84562);
+      tl.fromTo("#cam", { scale: 1.15 }, { scale: 1.0, duration: 0.82, ease: "power2.inOut", immediateRender: false }, 56.09687);
+      tl.set("#cam", { scale: 1 }, 56.97275);
+      tl.set("#cam", { scale: 1 }, 58.51596);
+      tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.08, duration: 0.7, ease: "sine.out", immediateRender: false }, 60.55967);
+      tl.set({}, {}, 61.269542);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

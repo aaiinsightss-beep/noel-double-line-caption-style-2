@@ -1,0 +1,357 @@
+{
+ "_what": "5280 Post 7 v2 (editor review 2026-12-13): forced-aligned word times, new block at every cut, captions end on the cut (no blank frame), b-roll captions same size/place as A-roll, state-1 max 150 px, leak brightest frame on the cut, music vaitsez 642533, slow eased drifts on A-roll runs only (no zooms at cuts).",
+ "video": "base.mp4",
+ "fps": "24000/1001",
+ "duration": 61.269542,
+ "frames": 1469,
+ "words": "cut/words_fa.json",
+ "y_aroll": 1151,
+ "scale_broll": 1.0,
+ "bright_luma": 125,
+ "_broll": "ENABLED V3 clips only: VO C2737 28.820-31.740 is [OFF] (A-roll shows there)",
+ "broll_clips": [
+  [
+   3.378,
+   4.755
+  ],
+  [
+   4.755,
+   6.965
+  ],
+  [
+   6.965,
+   9.301
+  ],
+  [
+   11.178,
+   13.096
+  ],
+  [
+   13.096,
+   15.641
+  ],
+  [
+   15.641,
+   18.602
+  ],
+  [
+   22.022,
+   24.441
+  ],
+  [
+   24.441,
+   26.526
+  ],
+  [
+   26.526,
+   28.82
+  ],
+  [
+   32.532,
+   34.743
+  ],
+  [
+   34.743,
+   38.705
+  ],
+  [
+   47.214,
+   49.049
+  ],
+  [
+   49.049,
+   50.842
+  ],
+  [
+   50.842,
+   53.804
+  ],
+  [
+   56.974,
+   58.517
+  ],
+  [
+   58.517,
+   60.477
+  ]
+ ],
+ "aroll_cuts": [
+  0.792,
+  3.378,
+  4.755,
+  9.301,
+  10.552,
+  11.178,
+  18.602,
+  20.312,
+  31.74,
+  34.743,
+  38.705,
+  50.842,
+  53.804,
+  54.763,
+  56.974
+ ],
+ "fixes": [
+  {
+   "from": [
+    "Web"
+   ],
+   "to": [
+    "Wet"
+   ]
+  },
+  {
+   "from": [
+    "echos"
+   ],
+   "to": [
+    "echoes"
+   ]
+  }
+ ],
+ "cam_origin": [
+  540,
+  720
+ ],
+ "zooms": [
+  {
+   "t": 0.85,
+   "from": 1.0,
+   "to": 1.15,
+   "dur": 0.8,
+   "ease": "power2.inOut",
+   "why": "really depends on the client"
+  },
+  {
+   "t": 2.45,
+   "from": 1.15,
+   "to": 1.0,
+   "dur": 0.85,
+   "ease": "power2.inOut"
+  },
+  {
+   "t": 3.378,
+   "set": 1
+  },
+  {
+   "t": 4.755,
+   "set": 1
+  },
+  {
+   "t": 6.965,
+   "set": 1
+  },
+  {
+   "t": 9.35,
+   "from": 1.0,
+   "to": 1.12,
+   "dur": 0.6,
+   "ease": "power2.inOut",
+   "why": "wet bar, must have"
+  },
+  {
+   "t": 10.6,
+   "from": 1.12,
+   "to": 1.0,
+   "dur": 0.52,
+   "ease": "power2.inOut"
+  },
+  {
+   "t": 11.178,
+   "set": 1
+  },
+  {
+   "t": 13.096,
+   "set": 1
+  },
+  {
+   "t": 15.641,
+   "set": 1
+  },
+  {
+   "t": 19.55,
+   "from": 1.0,
+   "to": 1.16,
+   "dur": 0.8,
+   "ease": "power2.inOut",
+   "why": "must have / replace a light bulb"
+  },
+  {
+   "t": 21.1,
+   "from": 1.16,
+   "to": 1.0,
+   "dur": 0.86,
+   "ease": "power2.inOut"
+  },
+  {
+   "t": 22.022,
+   "set": 1
+  },
+  {
+   "t": 24.441,
+   "set": 1
+  },
+  {
+   "t": 26.526,
+   "set": 1
+  },
+  {
+   "t": 29.85,
+   "from": 1.0,
+   "to": 1.15,
+   "dur": 0.8,
+   "ease": "power2.inOut",
+   "why": "type of creative lighting"
+  },
+  {
+   "t": 31.75,
+   "from": 1.15,
+   "to": 1.0,
+   "dur": 0.72,
+   "ease": "power2.inOut"
+  },
+  {
+   "t": 32.532,
+   "set": 1
+  },
+  {
+   "t": 34.743,
+   "set": 1
+  },
+  {
+   "t": 40.55,
+   "from": 1.0,
+   "to": 1.16,
+   "dur": 0.8,
+   "ease": "power2.inOut",
+   "why": "definitely depends on you"
+  },
+  {
+   "t": 42.85,
+   "from": 1.16,
+   "to": 1.0,
+   "dur": 0.85,
+   "ease": "power2.inOut"
+  },
+  {
+   "t": 45.4,
+   "from": 1.0,
+   "to": 1.18,
+   "dur": 0.75,
+   "ease": "power2.inOut",
+   "why": "not worth it"
+  },
+  {
+   "t": 46.45,
+   "from": 1.18,
+   "to": 1.0,
+   "dur": 0.7,
+   "ease": "power2.inOut"
+  },
+  {
+   "t": 47.214,
+   "set": 1
+  },
+  {
+   "t": 49.049,
+   "set": 1
+  },
+  {
+   "t": 50.842,
+   "set": 1
+  },
+  {
+   "t": 54.85,
+   "from": 1.0,
+   "to": 1.15,
+   "dur": 0.8,
+   "ease": "power2.inOut",
+   "why": "depends on the budget"
+  },
+  {
+   "t": 56.1,
+   "from": 1.15,
+   "to": 1.0,
+   "dur": 0.82,
+   "ease": "power2.inOut"
+  },
+  {
+   "t": 56.974,
+   "set": 1
+  },
+  {
+   "t": 58.517,
+   "set": 1
+  },
+  {
+   "t": 60.55,
+   "from": 1.0,
+   "to": 1.08,
+   "dur": 0.7,
+   "ease": "sine.out",
+   "why": "no brainer (last shot, no cut after)"
+  }
+ ],
+ "push": [],
+ "whips": [],
+ "leaks": [
+  18.602,
+  31.74,
+  38.705,
+  53.804
+ ],
+ "leak": {
+  "src": "leak_a.mp4",
+  "peak": 8,
+  "len": 12
+ },
+ "music": {
+  "track": "E:/Diksha Podcast/Episode 3 Tushar/Raw/vaitsez-vlog-vlog-beat-642533.mp3",
+  "title": "vaitsez vlog beat 642533 (editor's pick)",
+  "bed_db": -26,
+  "duck_db": -4
+ },
+ "lead": 1,
+ "max_state1": 150,
+ "end_at_cut": true,
+ "broll_layout": "aroll",
+ "snap_after": 2,
+ "lead2": 2,
+ "push_rate": 0.03,
+ "_zoom": "v4 (editor: v3 zooms too subtle; NO zoom/push on b-roll): A-roll emphasis zooms 1.12-1.18 eased in 0.6-0.8 s on key lines, held, eased back to 1.0 before each cut; b-roll untouched; camera times frame-snapped",
+ "shade": [
+  [
+   740,
+   0
+  ],
+  [
+   880,
+   0.04
+  ],
+  [
+   1030,
+   0.13
+  ],
+  [
+   1180,
+   0.28
+  ],
+  [
+   1320,
+   0.41
+  ],
+  [
+   1480,
+   0.51
+  ],
+  [
+   1680,
+   0.59
+  ],
+  [
+   1920,
+   0.65
+  ]
+ ]
+}

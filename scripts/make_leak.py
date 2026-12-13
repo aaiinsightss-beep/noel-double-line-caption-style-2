@@ -1,7 +1,7 @@
 """Cut the light-leak transition clip from the editor's 4K pack (the one premiere-reel-builder uses).
 usage: python make_leak.py <project_dir> [pack.mp4] [start_s] [len_s] [speed]
 Default = the golden burn at 9.88 s, 0.80 s long, played at 165 % -> 12 frames at 23.976, brightest frames 3..8
-(project.json "leak": {"src": "leak_a.mp4", "peak": 6, "len": 12} puts frame 6 on the cut).
+(build.py default peak 8 puts the fully covering frame on the cut; Ad 1 used 6, a brightness dip, and the cut showed).
 Do NOT use the pack's 4.96 s white->orange leak: its tail leaves a red haze on the next shot for 4 frames.
 Prints each frame's mean brightness so "peak" can be set for another leak."""
 import subprocess, sys, os, json, cv2
