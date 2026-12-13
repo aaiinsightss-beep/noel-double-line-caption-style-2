@@ -1,8 +1,8 @@
-"""QC the FINAL render (camera moves, whips, leaks, card, music on) against the base export.
+"""QC the FINAL render (zooms, shade, leaks, card, music on) against the base export. Run zoomscan.py too.
 usage: python final_qc.py <project_dir> <render.mp4> [out_prefix]
-Checks: frame count = export, no black frames (blackdetect), no black side bands around whips, audio offset 0 samples,
-music level (bed_dB like music_an: target ~-21 for Ad 2 style), loudness; writes strips of -4..+5 frames around every
-whip, leak and the card window, plus a camera-move sheet. LOOK at the strips (a leak's tint must clear by +3)."""
+Checks: frame count = export, no black frames (blackdetect), audio offset 0 samples, music level (target ~21 dB under
+the voice), loudness; writes strips of -4..+5 frames around every leak and the card window. LOOK at the leak strips:
+the cut frame (+0) must be fully covered and the tint gone by +3."""
 import cv2, json, sys, os, subprocess, re, numpy as np
 from PIL import Image, ImageDraw
 P = os.path.abspath(sys.argv[1]); R = sys.argv[2]; OUT = sys.argv[3] if len(sys.argv) > 3 else os.path.join(P, 'final')
@@ -14,16 +14,13 @@ bd = subprocess.run(['ffmpeg', '-v', 'info', '-i', R, '-vf', 'blackdetect=d=0.01
 print('black frames:', bd.count('black_start'))
 
 def strip(center, name, ks=range(-4, 6)):
-    f0 = round(center * FPS); ims, bands = [], []
+    f0 = round(center * FPS); ims = []
     for k in ks:
         r.set(1, f0 + k); ok, x = r.read()
         if not ok: continue
-        if (x.mean(axis=(0, 2)) < 8).sum() > 20: bands.append(f0 + k)
         im = Image.fromarray(cv2.cvtColor(x, cv2.COLOR_BGR2RGB)).resize((135, 240)); ImageDraw.Draw(im).text((2, 2), f'{k:+d}', fill='yellow'); ims.append(im)
     S = Image.new('RGB', (135 * len(ims), 240)); [S.paste(im, (i * 135, 0)) for i, im in enumerate(ims)]
     S.save(f'{OUT}_{name}.jpg', quality=85)
-    return bands
-for i, T in enumerate(C.get('whips', [])): print(f'whip {T}: black side bands', strip(T, f'whip{i}') or 'none')
 for i, T in enumerate(C.get('leaks', [])): strip(T, f'leak{i}')
 if C.get('card'): strip(C['card']['at'] + 1.5, 'card', range(-36, 48, 12))
 print('strips written:', OUT + '_*.jpg')

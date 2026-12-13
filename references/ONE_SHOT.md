@@ -22,7 +22,7 @@
 ## Motion
 - [ ] `"zooms": "auto"`; read `zooms.json` - each zoom starts on a caption, every A-roll stretch ends at 1.0 before its cut.
       Move one onto a punchier line by hand if needed (build.py validates hand lists too).
-- [ ] No `push`, no `opening`, no `whips` (unless the editor asks).
+- [ ] No `push`, `opening` or `whips` keys (build.py refuses them). No zoom on b-roll; no leak between two b-roll shots.
 - [ ] `leaks` on 2-4 topic changes, on the cut that starts the new topic. `shade` default on.
 
 ## QC before the editor sees it

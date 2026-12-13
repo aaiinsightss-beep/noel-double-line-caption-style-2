@@ -14,8 +14,7 @@ r, b = cv2.VideoCapture(R), cv2.VideoCapture(os.path.join(P, Q['video']))
 assert int(r.get(7)) == int(b.get(7)), f'frame count differs {int(r.get(7))} vs {int(b.get(7))}'
 
 def line2_band(p):
-    k = Q['scale_broll'] if p['mode'] == 'b' else 1
-    t2 = p['y1'] + Q['cap_l'] * p['s1t'] / 2 + Q['gap'] * k
+    t2 = p['y1'] + Q['cap_l'] * p['s1t'] / 2 + Q['gap']
     return t2 + 4, t2 + 0.7 * p['s2'] - 4
 
 on_any, on2, stills, want = [], [], {}, {}

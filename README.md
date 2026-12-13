@@ -1,8 +1,8 @@
 # Noel Double Line Caption-Style 2
 
 A Claude Code skill: direct-response ad captions in the style of the editor's "5280 Ad 2" and "Client Testimonials"
-references, built in [HyperFrames](https://hyperframes.heygen.com) over a Premiere Pro export, with the reference's camera
-moves, light leaks, whip-pan, Instagram follow card, music bed and frame-exact QC.
+references, built in [HyperFrames](https://hyperframes.heygen.com) over a Premiere Pro export, with smooth A-roll zooms, light
+leaks, a bottom shade, an optional Instagram follow card, a music bed and frame-exact QC.
 
 ![anatomy](docs/img/anatomy.jpg)
 
@@ -33,6 +33,6 @@ python scripts/make_leak.py <project>; python scripts/music_bed.py <project>; py
 cd <project>/hf && npx hyperframes render -o ../out/<name>.mp4
 python scripts/final_qc.py <project> <project>/out/<name>.mp4; python scripts/zoomscan.py <project> <project>/out/<name>.mp4
 ```
-`examples/5280-post7/` is the approved job to copy (rebuilds v5 exactly); `examples/5280-ad1/` is the older Ad 1 look.
+`examples/5280-post7/` is the approved job to copy (rebuilds v5 exactly).
 
 Fonts: Montserrat (SIL Open Font License).

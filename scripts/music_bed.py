@@ -8,7 +8,7 @@ D = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '.')
 C = json.load(open(os.path.join(D, 'project.json'), encoding='utf-8')); M = C['music']
 SRC = os.path.join(D, M['track'])
 DUR, SR = float(C['duration']), 48000
-BED_DB = float(sys.argv[2]) if len(sys.argv) > 2 else M.get('bed_db', -18.5)   # -18.5 puts the bed at Ad 2's level (music_an bed -21.8 vs -21.4)
+BED_DB = float(sys.argv[2]) if len(sys.argv) > 2 else M.get('bed_db', -21)   # aim: final_qc prints ~21 dB under the voice (soft underscore ~-18.5, dense beat ~-26)
 DUCK_DB = M.get('duck_db', -4.0)  # extra dip while the speaker talks
 ATT, REL, GAP = 0.10, 0.45, 0.40
 FADE_OUT = 2.0

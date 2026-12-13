@@ -7,15 +7,15 @@ description: "Noel Double Line Caption-Style 2: the 5280 / Noel caption look of 
 
 A finished vertical video in one pass: the editor's Premiere b-roll cut is exported, captioned in **HyperFrames** in the
 measured two-state style, given smooth A-roll zooms, light leaks, a bottom shade and music, then QC'd frame by frame.
-**The target is the approved Post 7 v5 on the first render.** Current example: `examples/5280-post7/` (copy its
-project.json). `examples/5280-ad1/` is the older Ad 1 look (legacy keys inside) - do not copy it for new jobs.
+**The target is the approved Post 7 v5 on the first render.** Example: `examples/5280-post7/` (copy its project.json;
+it rebuilds v5 pixel for pixel). Nothing from older versions is left in the code or the docs.
 
 Read in this order before touching anything:
 1. this file (the look, the workflow, the hard rules);
-2. `references/LESSONS.md`: **every review round of Ad 1 and Post 7** - the mistakes not to repeat;
+2. `references/LESSONS.md`: **every mistake that cost a review round, and the rule now**;
 3. `references/ONE_SHOT.md`: the checklist that makes v1 the final;
 4. `references/CODE.md`: how `build.py` works and every project.json key;
-5. `references/DNA.md`, `TRANSITIONS.md`, `MOTION_AND_MUSIC.md`, `QC.md` (background; this file wins where they differ).
+5. `references/DNA.md` (measurements), `QC.md` (what each check means).
 
 **Order of authority:** the editor's notes for this video → this file → `references/*.md`.
 
@@ -30,8 +30,9 @@ Read in this order before touching anything:
    the previous block. build.py stops and lists any block that crosses a cut.
 4. **Captions vanishing a frame before the cut.** A caption runs up to the cut when the next one starts there.
 5. **Zoom flashes / zooms on b-roll.** Zoom in and out **on A-roll lines only**, smooth and visible (12-18 %), and back at
-   1.0 before every cut. **No zoom, push or pull on b-roll. No zoom that starts or snaps at a cut.** build.py asserts it;
-   `zoomscan.py` proves it on the render.
+   1.0 before every cut. The A-roll after a b-roll shot always starts at normal framing (v2's "normal one frame, zoomed the
+   next" after b-roll). **No zoom, push or pull on b-roll. No zoom that starts or snaps at a cut.** build.py asserts it
+   (every zoom continues from the last scale, from 1.0 after a cut); `zoomscan.py` proves it on the render.
 
 ## The look
 
@@ -60,7 +61,8 @@ Read in this order before touching anything:
 
 ## Motion, transitions, shade, music
 
-- **No opening zoom, no whips, no b-roll push** (Post 7). Hard cuts are the editor's own.
+- **No opening zoom, no whip-pans, no b-roll push** (build.py refuses them). Hard cuts are the editor's own; b-roll to
+  b-roll cuts stay clean (no leak, no zoom, no transition).
 - **A-roll zooms** (`"zooms": "auto"`, the default): for each A-roll stretch between b-roll shots, an eased zoom in
   (power2.inOut, 0.8 s, to 1.15; 0.6 s to 1.12 on stretches < 2.5 s) starting on a caption, held, then eased out to 1.0
   ending 2 frames before the next cut. Stretches ≥ 6 s get two cycles; < 1.6 s none; the last shot of the video gets a
@@ -68,7 +70,8 @@ Read in this order before touching anything:
   stronger line if needed (hand list = same keys). Camera times are frame-snapped 0.02 f early (`ft()`).
 - **Light leaks** (editor: "good job"): golden burn from the editor's 4K pack, 165 %, screen blend, **fully covering frame
   ON the cut** (`peak` 8), clears in 3 frames. On **topic / section changes** only, ideally over the A-roll jump cut that
-  starts the new topic (Post 7: 18.602 lighting, 31.740 soundproofing, 38.705 gym, 53.804 built-ins).
+  starts the new topic (Post 7: 18.602 lighting, 31.740 soundproofing, 38.705 gym, 53.804 built-ins). Never between two
+  b-roll shots (build.py refuses it).
 - **Follow card** (`assets/follow_card/`) only if the CTA says "follow us".
 - **Music:** **never reuse another video's track** - use the one the editor names, else ask / pick a new one. Bed ~21 dB
   under the voice (`final_qc.py` prints it); a dense beat needs ~−26 dB (`bed_db`), a soft underscore ~−18.5 dB.
@@ -83,7 +86,7 @@ Project folder in the client folder, no `[` `]` in the path, e.g. `D:\Noel 5280 
 2. **Transcript:** `python <S>/transcribe.py base.mp4 cut` → read every word, note misheard ones for `fixes`
    ("Web bar" → "Wet bar"); then **`python <S>/align.py base.mp4 cut/words.json cut/words_fa.json`** (always).
 3. **project.json** from `examples/5280-post7/project.json`: duration, frames, `broll_clips` (enabled only), `aroll_cuts`
-   (V1 edges), `fixes`, `leaks`, `music` (this video's own track). Keep `"zooms": "auto"` (or a hand list).
+   (V1 edges), `fixes`, `leaks`, `music` (this video's own track), `"zooms": "auto"` (the example holds v5's hand list).
 4. **groups.txt**: print words with cuts interleaved (ONE_SHOT.md), group inside each shot. `build.py` asserts every word
    is used once in order and **stops on a block over a cut**.
 5. **Build:** copy the `hf/` skeleton (hyperframes.json, package.json, meta.json) + `base.mp4` → `hf/assets/`;
@@ -103,7 +106,7 @@ Project folder in the client folder, no `[` `]` in the path, e.g. `D:\Noel 5280 
 - **Same caption size/place on A-roll and b-roll.** Never centre or enlarge b-roll captions.
 - **New block on every cut; caption runs to the cut; never held past it.**
 - **Zooms on A-roll lines only, smooth, visible, back at 1.0 before each cut. Nothing on b-roll. No fast punches.**
-- **Leak's fully covering frame on the cut. Leaks on topic changes only.**
+- **Leak's fully covering frame on the cut. Leaks on topic changes only, on cuts that touch the A-roll.**
 - **No punctuation** on screen. Apostrophes and hyphens stay.
 - **Music: a new track per video.**
 - **Never put two `<video>` elements on the same footage at the same moment** (HyperFrames drops a frame).
@@ -120,10 +123,10 @@ Project folder in the client folder, no `[` `]` in the path, e.g. `D:\Noel 5280 
 | `scripts/align.py` | forced alignment (torchaudio wav2vec2 960h, CPU, model cached in torch hub) → `cut/words_fa.json` |
 | `scripts/zoomscan.py` | per-frame zoom of the render vs the export: 1-frame flashes, zoomed b-roll frames |
 | `scripts/qc.py` | captions-only render vs export: on/off frames, line-2 frames, late/early words, still sheet |
-| `scripts/final_qc.py` | final render: frames, black, audio offset, music level, loudness, leak/whip strips |
+| `scripts/final_qc.py` | final render: frames, black, audio offset, music level, loudness, leak strips |
 | `scripts/make_leak.py`, `music_bed.py` | light-leak clip from the editor's pack; ducked music bed |
 | `scripts/transcribe.py`, `pr.py`, `premiere_info.jsx`, `premiere_export.jsx` | transcript, Premiere bridge, sequence dump, export |
-| `scripts/whip.py`, `zoom_an.py`, `ref_study.py`, `music_an.py`, `music_rank.py` | Ad 1 era tools (whip, reference study, music analysis) |
+| `scripts/shots.py` | the aligned words shot by shot (write groups.txt from it) |
+| `scripts/ref_study.py` | measuring a NEW reference (DNA.md) |
 | `assets/fonts/`, `assets/follow_card/` | Montserrat Light + ExtraBold (OFL); Instagram follow card |
 | `examples/5280-post7/` | **the approved v5 job**: project.json, groups.txt, words(+_fa), zooms.json, generated HTML (rebuilds v5 exactly) |
-| `examples/5280-ad1/` | the older Ad 1 job (legacy keys) |
